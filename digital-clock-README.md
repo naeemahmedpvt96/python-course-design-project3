@@ -99,6 +99,3 @@ Computer Science Student
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
-Built with Python Turtle Graphics.
-:::
