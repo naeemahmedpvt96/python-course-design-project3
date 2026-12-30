@@ -130,7 +130,3 @@ love-heart-chart/
 Computer Science Student
 
 ------------------------------------------------------------------------
-
-::: 
-Created with Python.
-:::
