@@ -1,4 +1,3 @@
-::: {align="center"}
 # LOVE --- Animated Heart-Shaped Chart
 
 A Python project that visualizes a heart-shaped chart with an animated
