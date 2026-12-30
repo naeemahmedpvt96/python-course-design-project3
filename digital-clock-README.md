@@ -1,4 +1,3 @@
-::: {align="center"}
 # Python Digital Clock
 
 A real-time digital clock built with Python Turtle Graphics.
