@@ -133,5 +133,5 @@ Computer Science Student
 ------------------------------------------------------------------------
 
 ::: {align="center"}
-Created with Python and Matplotlib.
+Created with Python.
 :::
