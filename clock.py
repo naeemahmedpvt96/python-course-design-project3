@@ -2,7 +2,7 @@
 Function:
     Python制作简易时钟
 Author:
-    CharLes
+    Yanglin
 '''
 
 import turtle
