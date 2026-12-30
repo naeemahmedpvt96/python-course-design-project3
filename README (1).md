@@ -316,6 +316,3 @@ By separating the program into reusable functions, the code demonstrates
 a clear structure for creating and managing a simple animated graphical
 application.
 
-## Author
-
-**CharLes**
