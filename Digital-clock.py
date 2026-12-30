@@ -1,56 +1,119 @@
-import turtle, time
-def drawGap():
-    turtle.penup()
-    turtle.fd(5)
-def drawLine(draw):
-    drawGap()
-    turtle.pendown() if draw else turtle.penup()
-    turtle.fd(40)
-    drawGap()
-    turtle.right(90)
-def drawDigit(d):
-    drawLine(True) if d in [2,3,4,5,6,8,9] else drawLine(False)  #g
-    drawLine(True) if d in [0,1, 3, 4, 5, 6,7, 8, 9] else drawLine(False) #c
-    drawLine(True) if d in [0, 2, 3, 5, 6, 8, 9] else drawLine(False) #d
-    drawLine(True) if d in [0,2,6,8] else drawLine(False) #e
-    turtle.left(90) #经历一次右转后，调整左转，方向竖直向上
-    drawLine(True) if d in [0,4,5,6,8,9] else drawLine(False)
-    drawLine(True) if d in [0,2,3,5,6,7,8,9] else drawLine(False)
-    drawLine(True) if d in [0,1,2,3,4,7,8,9] else drawLine(False)
-    turtle.left(180)
-    turtle.penup()
-    turtle.fd(20)
-def drawDate(date):
-    turtle.pencolor('red')
-    for i in date:
-        if i == '-':
-            turtle.write('时',font=('Arial',18,'normal'))
-            turtle.pencolor('green')
-            turtle.fd(40)
-        elif i == '=':
-            turtle.write('分', font=('Arial', 18, 'normal'))
-            turtle.pencolor('blue')
-            turtle.fd(40)
-        elif i == '+':
-            turtle.write('秒', font=('Arial', 18, 'normal'))
-            turtle.pencolor('yellow')
-        else:
-            drawDigit(eval(i))
-def init():
-    turtle.setup(1920,1080,0,0) #设置画布大小 200 200 为屏幕位置
-    turtle.speed(10)
-    turtle.penup()
-    turtle.goto(0,0)
-    turtle.fd(-350)
-    turtle.pensize(5)
-def main():
-    while True:
-        turtle.clear()
-        init()
-        time_string = time.strftime("%H-%M=%S+", time.localtime())
-        turtle.getscreen().tracer(30,0)
-        drawDate(time_string) #格式化时间 2017-05=02+ 控制输入年月日
-        time.sleep(1)
-        turtle.hideturtle()
+'''
+Function:
+    Python制作简易时钟
+Author:
+    CharLes
+'''
 
-main()
+import turtle
+import datetime
+
+
+'''抬笔移动'''
+def move(distance):
+    turtle.penup()
+    turtle.forward(distance)
+    turtle.pendown()
+
+
+'''创建刻度'turtle' '''
+def createHand(name, length):
+    turtle.reset()
+    move(-length * 0.01)
+    turtle.begin_poly()
+    turtle.forward(length * 1.01)
+    turtle.end_poly()
+    hand = turtle.get_poly()
+    turtle.register_shape(name, hand)
+
+
+'''创建时钟'''
+def createClock(radius):
+    turtle.reset()
+    turtle.pensize(7)
+    for i in range(60):
+        move(radius)
+        if i % 5 == 0:
+            turtle.forward(20)
+            move(-radius-20)
+        else:
+            turtle.dot(5)
+            move(-radius)
+        turtle.right(6)
+
+
+'''获得今天是星期几'''
+def getWeekday(today):
+    return ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'][today.weekday()]
+
+
+'''获得今天的日期'''
+def getDate(today):
+    return '%s年%s月%s日' % (today.year, today.month, today.day)
+
+
+'''动态显示表针'''
+def startTick(second_hand, minute_hand, hour_hand, printer):
+    today = datetime.datetime.today()
+    second = today.second + today.microsecond * 1e-6
+    minute = today.minute + second / 60.
+    hour = (today.hour + minute / 60) % 12
+
+    # 设置角度
+    second_hand.setheading(6 * second)
+    minute_hand.setheading(6 * minute)
+    hour_hand.setheading(12 * hour)
+    turtle.tracer(False)
+    printer.forward(65)
+    printer.write(getWeekday(today), align='center', font=("Courier", 14, "bold"))
+    printer.forward(120)
+    printer.write('12', align='center', font=("Courier", 14, "bold"))
+    printer.back(250)
+    printer.write(getDate(today), align='center', font=("Courier", 14, "bold"))
+    printer.back(145)
+    printer.write('6', align='center', font=("Courier", 14, "bold"))
+    printer.home()
+    printer.right(92.5)
+    printer.forward(200)
+    printer.write('3', align='center', font=("Courier", 14, "bold"))
+    printer.left(2.5)
+    printer.back(400)
+    printer.write('9', align='center', font=("Courier", 14, "bold"))
+    printer.home()
+    turtle.tracer(True)
+    # 100ms延时
+    turtle.ontimer(lambda: startTick(second_hand, minute_hand, hour_hand, printer), 100)
+
+
+'''开始运行时钟'''
+def start():
+    # 不显示绘制的过程
+    turtle.tracer(False)
+    turtle.mode('logo')
+    createHand('second_hand', 150)
+    createHand('minute_hand', 125)
+    createHand('hour_hand', 85)
+    # 秒，分，时
+    second_hand = turtle.Turtle()
+    second_hand.shape('second_hand')
+    minute_hand = turtle.Turtle()
+    minute_hand.shape('minute_hand')
+    hour_hand = turtle.Turtle()
+    hour_hand.shape('hour_hand')
+    for hand in [second_hand, minute_hand, hour_hand]:
+        hand.shapesize(1, 1, 3)
+        hand.speed(0)
+
+    # 关闭屏幕文字
+    printer = turtle.Turtle()
+    printer.hideturtle()
+    printer.penup()
+    createClock(160)
+    # 开始显示动画
+    turtle.tracer(True)
+    startTick(second_hand, minute_hand, hour_hand, printer)
+    turtle.mainloop()
+
+
+if __name__ == '__main__':
+    start()
