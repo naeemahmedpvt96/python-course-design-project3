@@ -131,6 +131,6 @@ Computer Science Student
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
+::: 
 Created with Python.
 :::
